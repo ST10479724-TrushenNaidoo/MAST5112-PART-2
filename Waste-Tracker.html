@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Waste Tracker - Leftover Alchemist</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- HEADER -->
+  <header>
+    <h1>Waste Tracker</h1>
+    <p>Keep track of how much food and money you save</p>
+  </header>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="add-item.html">Add Menu Item</a>
+    <a href="remix-lab.html">Remix Lab</a>
+    <a href="waste-tracker.html">Waste Tracker</a>
+    <a href="community.html">Community</a>
+    <a href="subscribe.html">Subscribe</a>
+    <a href="about.html">About</a>
+  </nav>
+
+    <!-- MAIN CONTENT: Waste saving log -->
+
+  <main>
+    <h2>Track Your Savings</h2>
+    <form id="tracker-form">
+      <label>Item Saved:</label>
+      <input type="text" id="item" required>
+      <label>Estimated Value (R):</label>
+      <input type="number" id="value" required>
+      <button type="submit">Add Record</button>
+    </form>
+      <!-- MAIN CONTENT: Waste saving log -->
+    <div id="log"></div>
+  </main>
+
+    <!-- FOOTER -->
+  <footer>
+    <p>© 2025 Leftover Alchemist</p>
+  </footer>
+
+    <!-- SCRIPT: Handles saving and displaying waste data -->
+
+  <script>
+    const form = document.getElementById('tracker-form');
+    const log = document.getElementById('log');
+    const data = JSON.parse(localStorage.getItem('wasteData')) || [];
+
+    // Function to display logged items
+    function render() {
+      log.innerHTML = '';
+      data.forEach((d, i) => {
+        log.innerHTML += `<div class='menu-item'><strong>${d.item}</strong> - R${d.value}</div>`;
+      });
+    }
+
+    // Add new record to localStorage and update display
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const item = document.getElementById('item').value;
+      const value = document.getElementById('value').value;
+      data.push({ item, value });
+      localStorage.setItem('wasteData', JSON.stringify(data));
+      form.reset();
+      render();
+    });
+
+    render();// Display existing records on page load
+  </script>
+</body>
+</html>
+
+<!--REFERENCES-->
+<!--Author:W3Schools-->
+<!--Version:1.0-->
+<!--Title:HTML <button> Tag-->
+<!--Available at:https://www.w3schools.com/tags/tag_button.asp -->
+
+<!--Author:W3Schools-->
+<!--Version:1.0-->
+<!--Title:HTML <div> Tag-->
+<!--Available at:https://www.w3schools.com/tags/tag_div.asp -->
+
+<!--Author:W3Schools-->
+<!--Version:1.0-->
+<!--Title:JavaScript Array forEach()-->
+<!--Available at:https://www.w3schools.com/jsref/jsref_foreach.asp -->
+
+<!--Author:W3Schools-->
+<!--Version:1.0-->
+<!--Title:HTML Forms-->
+<!--Available at:https://www.w3schools.com/html/html_forms.asp -->
+
+<!--Author:W3Schools-->
+<!--Version:1.0-->
+<!--Title:HTML DOM Element innerHTML-->
+<!--Available at:https://www.w3schools.com/jsref/prop_html_innerhtml.asp -->
+
+<!--Author:W3Schools-->
+<!--Version:1.0-->
+<!--Title:HTML <input> Tag-->
+<!--Available at:https://www.w3schools.com/tags/tag_input.asp -->
+
+<!--Author:W3Schools-->
+<!--Version:1.0-->
+<!--Title:HTML <label> Tag-->
+<!--Available at:https://www.w3schools.com/tags/tag_label.asp -->
+
+<!--Author:W3Schools-->
+<!--Version:1.0-->
+<!--Title:Window localStorage-->
+<!--Available at:https://www.w3schools.com/jsref/prop_win_localstorage.asp -->

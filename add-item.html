@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Menu Item - Leftover Alchemist</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- HEADER -->
+  <header>
+    <h1> Add New Menu Item</h1>
+  </header>
+
+   <!-- NAVIGATION -->
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="add-item.html">Add Menu Item</a>
+  </nav>
+
+  <!-- MAIN FORM: Inputs for dish details -->
+  <main>
+    <h2>Chef's Input</h2>
+    <form id="menu-form">
+      <label>Dish Name:</label>
+      <input type="text" id="dishName" required>
+
+      <!-- Dish Description -->
+      <label>Description:</label>
+      <textarea id="dishDesc" required></textarea>
+
+      <!-- Course Dropdown: Predefined options -->
+      <label>Select Course:</label>
+      <select id="dishCourse" required>
+        <option value="">--Choose Course--</option>
+        <option value="Starter">Starter</option>
+        <option value="Main">Main</option>
+        <option value="Dessert">Dessert</option>
+      </select>
+
+      <!-- Price Input -->
+      <label>Price (R):</label>
+      <input type="number" id="dishPrice" required>
+
+      <!-- Submit Button -->
+      <button type="submit">Add to Menu</button>
+    </form>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 Leftover Alchemist</p>
+  </footer>
+
+  <!-- SCRIPT: Handles menu submission and saving to localStorage -->
+  <script>
+    const form = document.getElementById('menu-form');
+    // Runs when form is submitted
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();// Prevents page reload
+
+
+    // Get form input values 
+      const name = document.getElementById('dishName').value;
+      const description = document.getElementById('dishDesc').value;
+      const course = document.getElementById('dishCourse').value;
+      const price = document.getElementById('dishPrice').value;
+
+      // Validate that all fields are filled
+      if (!name || !description || !course || !price) {
+        alert("Please fill in all fields.");
+        return;
+      }
+// Create new dish object
+      const newItem = { name, description, course, price };
+
+      // Retrieve old menu data and add new dish
+      const menu = JSON.parse(localStorage.getItem('menu')) || [];
+      menu.push(newItem);
+      // Save updated menu to localStorage
+      localStorage.setItem('menu', JSON.stringify(menu));
+
+      alert("Dish added successfully!");
+      // Reset form inputs
+      form.reset();
+    });
+  </script>
+</body>
+</html>
+
+<!--REFERENCES-->
+<!--Author:W3Schools-->
+<!--Version:1.0-->
+<!--Title:HTML DOM Document addEventListener()-->
+<!--Available at:https://www.w3schools.com/jsref/met_document_addeventlistener.asp -->
+
+<!--Author:W3Schools-->
+<!--Version:1.0-->
+<!--Title:HTML <form> Tag-->
+<!--Available at:https://www.w3schools.com/tags/tag_form.asp -->
+
+<!--Author:W3Schools-->
+<!--Version:1.0-->
+<!--Title:HTML <input> Tag-->
+<!--Available at:https://www.w3schools.com/tags/tag_input.asp -->
+
+<!--Author:W3Schools-->
+<!--Version:1.0-->
+<!--Title:HTML <main> Tag-->
+<!--Available at:https://www.w3schools.com/tags/tag_main.asp -->
+
+<!--Author:W3Schools-->
+<!--Version:1.0-->
+<!--Title:HTML <input> Tag-->
+<!--Available at:https://www.w3schools.com/tags/tag_input.asp -->
+
+<!--Author:W3Schools-->
+<!--Version:1.0-->
+<!--Title:JavaScript JSON parse() Method-->
+<!--Available at:https://www.w3schools.com/jsref/jsref_parse_json.asp -->
+
+<!--Author:W3Schools-->
+<!--Version:1.0-->
+<!--Title:HTML <label> Tag-->
+<!--Available at:https://www.w3schools.com/tags/tag_label.asp -->
+
+<!--Author:W3Schools-->
+<!--Version:1.0-->
+<!--Title:HTML <option> Tag-->
+<!--Available at:https://www.w3schools.com/tags/tag_option.asp -->
+
+<!--Author:W3Schools-->
+<!--Version:1.0-->
+<!--Title:HTML <select> Tag-->
+<!--Available at:https://www.w3schools.com/tags/tag_select.asp -->
+
+<!--Author:W3Schools-->
+<!--Version:1.0-->
+<!--Title:HTML <textarea> Tag-->
+<!--Available at:https://www.w3schools.com/tags/tag_textarea.asp -->

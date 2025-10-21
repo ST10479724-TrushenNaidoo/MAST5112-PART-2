@@ -1,0 +1,108 @@
+<!DOCTYPE html><!-- Defines the document type as HTML5 -->
+<html lang="en"><!-- Sets the language to English -->
+<head>
+  <meta charset="UTF-8"><!-- Character encoding for text -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Makes page responsive -->
+  <title>Leftover Alchemist - Menu</title>
+  <link rel="stylesheet" href="style.css"><!-- Links to shared CSS -->
+</head>
+<body>
+  <header>
+    <h1> Leftover Alchemist Menu</h1>
+    <p>Chef’s prepared dishes</p>
+  </header>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="add-item.html">Add Menu Item</a>
+  </nav>
+
+  <main>
+    <h2>Our Menu</h2>
+    <div id="menu-list"></div>
+    <div id="menu-total" class="total"></div>
+  </main>
+
+  <footer>
+    <p>© 2025 Leftover Alchemist</p>
+  </footer>
+
+  <script>
+    // Load saved menu items from localStorage
+    const menu = JSON.parse(localStorage.getItem('menu')) || [];
+    const menuList = document.getElementById('menu-list');
+    const totalDiv = document.getElementById('menu-total');
+
+    function displayMenu() {
+      menuList.innerHTML = '';
+      menu.forEach((item, index) => {
+        const div = document.createElement('div');
+        div.className = 'menu-item';
+        div.innerHTML = `
+          <h3>${item.name}</h3>
+          <p><strong>Course:</strong> ${item.course}</p>
+          <p><strong>Description:</strong> ${item.description}</p>
+          <p><strong>Price:</strong> R${item.price}</p>
+        `;
+        menuList.appendChild(div);
+      });
+      totalDiv.textContent = menu.length > 0
+        ? `Total Menu Items: ${menu.length}`
+        : 'No menu items added yet.';
+    }
+
+    displayMenu();
+  </script>
+</body>
+</html>
+
+<!--REFERENCES-->
+<!--Author:W3Schools-->
+<!--Version:1.0-->
+<!--Title:HTML <div> Tag-->
+<!--Available at:https://www.w3schools.com/tags/tag_div.asp -->
+
+<!--Author:W3Schools-->
+<!--Version:1.0-->
+<!--Title:HTML <footer> Tag-->
+<!--Available at:https://www.w3schools.com/tags/tag_footer.asp -->
+
+<!--Author:W3Schools-->
+<!--Version:1.0-->
+<!--Title:HTML <header> Tag-->
+<!--Available at:https://www.w3schools.com/tags/tag_header.asp -->
+
+<!--Author:W3Schools-->
+<!--Version:1.0-->
+<!--Title:HTML <main> Tag-->
+<!--Available at:https://www.w3schools.com/tags/tag_main.asp -->
+
+<!--Author:W3Schools-->
+<!--Version:1.0-->
+<!--Title:HTML <nav> Tag-->
+<!--Available at:https://www.w3schools.com/tags/tag_nav.asp -->
+
+<!--Author:W3Schools-->
+<!--Version:1.0-->
+<!--Title:HTML <script> Tag-->
+<!--Available at:https://www.w3schools.com/tags/tag_script.asp -->
+
+<!--Author:W3Schools-->
+<!--Version:1.0-->
+<!--Title:HTML <strong> Tag-->
+<!--Available at:https://www.w3schools.com/tags/tag_strong.asp -->
+
+<!--Author:W3Schools-->
+<!--Version:1.0-->
+<!--Title:HTML DOM Element innerHTML-->
+<!--Available at:https://www.w3schools.com/jsref/prop_html_innerhtml.asp -->
+
+<!--Author:W3Schools-->
+<!--Version:1.0-->
+<!--Title:JavaScript Array forEach()-->
+<!--Available at:https://www.w3schools.com/jsref/jsref_foreach.asp -->
+
+<!--Author:W3Schools-->
+<!--Version:1.0-->
+<!--Title:Window localStorage-->
+<!--Available at:https://www.w3schools.com/jsref/prop_win_localstorage.asp -->
